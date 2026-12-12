@@ -1,0 +1,24 @@
+# systemd service definition file
+# requires 'screen' to be installed (for easy monitoring of script output)
+# replace USER and GROUP below with your user/group names
+#
+# after unpacking to /etc/systemd/system/ and /home/USER/ respectively, do:
+# sudo systemctl daemon-reload
+# sudo systemctl enable network-access-monitor.service
+# sudo systemctl start network-access-monitor.service
+#
+# to monitor the script output do `screen -r`
+
+[Unit]
+Description=Network access monitor
+After=network.target
+
+[Service]
+Type=exec
+User=USER
+Group=GROUP
+Restart=on-failure
+ExecStart=/usr/bin/screen -D -m /home/USER/network-access-monitor.sh
+
+[Install]
+WantedBy=multi-user.target
