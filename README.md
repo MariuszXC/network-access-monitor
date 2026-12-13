@@ -7,7 +7,7 @@ to reboot the router (OpenWRT-based in my case) which should bring the
 connection back.
 
 My use case is a computer (running a Home Assistant) in a remote location, 
-behind an OpenWRT based router, connecter by a unreliable GSM link.
+behind an OpenWRT based router, connected by a unreliable GSM link.
 
 Monitoring is done by infrequently pinging a well-known public IP address. 
 After a number of detected consecutive ping failures, the link is assumed 
