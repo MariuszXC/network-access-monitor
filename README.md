@@ -2,24 +2,24 @@
 
 ## Description
 This project defines a systemd service to monitor network accesibility.
-If connectivity problems detected the monitoring script will attempt 
+If connectivity problems are detected the monitoring script will attempt 
 to reboot the router (OpenWRT-based in my case) which should bring the 
 connection back.
 
-My use case is a computer running a Home Assistant in a remote location, 
+My use case is a computer (running a Home Assistant) in a remote location, 
 behind an OpenWRT based router, connecter by a unreliable GSM link.
 
-Monitoring is done by infrequently pinging a well-known IP address. 
-After a number of consecutive ping failures is detected, the link is assumed 
+Monitoring is done by infrequently pinging a well-known public IP address. 
+After a number of detected consecutive ping failures, the link is assumed 
 to be down and an action is triggered to hopefully bring it back.
 
 ## Installation
 1. Clone the repository.
-2. Copy network-access-monitor.sh into your home directory, 
+2. Copy 'network-access-monitor.sh' into your home directory, 
    or choose another location and adjust service definition file accordingly.
-3. Read comments in network-access-monitor.sh and configure root ssh login
-   into your OpenWRT router, as well as pick a suitable IP address to ping.
-4. Copy network-access-monitor.service into /etc/systemd/system/
+3. Read comments in network-access-monitor.sh and configure passwordless ssh login
+   for root into your OpenWRT router, as well as pick a suitable IP address to ping.
+4. Copy 'network-access-monitor.service' into /etc/systemd/system/
 5. In network-access-monitor.service replace USER and GROUP accordingly.
 6. Make sure 'screen' command is installed. Install if necessary 
    ('sudo apt install screen' or its equivalent for your distribution).
@@ -36,7 +36,7 @@ It should persist across reboots.
 
 ### To monitor the output from the script
 Connect to the script's screen session using 'screen -r'. 
-Detach from it using Ctrl-A d sequence (man screen for help).
+Detach from it using Ctrl-a d sequence ('man screen' for help).
 
 ## Contributing
 This monitoring service is tested and working, but all corrections
