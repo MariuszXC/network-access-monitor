@@ -1,4 +1,4 @@
-# Network Access Moitor
+# Network Access Monitor
 
 ## Description
 This project defines a systemd service to monitor network accesibility.
